@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a"><meta name="description" content="Private offline duty and compensatory leave tracker">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>Affan Duty Manager</title>
+<style>
+:root{--navy:#d4af37;--blue:#f0d778;--bg:#090909;--card:#151515;--text:#f5f1e5;--muted:#b5aa8c;--line:#393326;--green:#65c18c;--red:#e07a7a;--amber:#e0bd58;--gold:#d4af37;--gold-soft:#2b2411}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:radial-gradient(ellipse at top right,#3a3015 0%,#17140c 42%,#080808 100%);color:#f8edc5;padding:22px 17px 20px;border-bottom:1px solid #80651d;border-radius:0 0 23px 23px;box-shadow:0 8px 28px #0008}
+.wrap{max-width:850px;margin:auto;padding:0 14px 32px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;opacity:.72}h1{font-size:25px;margin:5px 0 1px}header p{margin:0;color:#cbbd91;font-size:12px}.brand-row{display:flex;align-items:center;gap:14px}.brand-mark{width:62px;height:62px;flex:0 0 62px;filter:drop-shadow(0 3px 8px #0008)}
+nav{display:flex;gap:7px;overflow:auto;padding:13px 0 7px;position:sticky;top:0;background:var(--bg);z-index:5}nav button{white-space:nowrap;border:1px solid var(--line);border-radius:30px;background:#171717;color:var(--muted);padding:9px 13px;font-weight:700;font-size:13px}nav button.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 5px 18px #0005}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;margin-top:3px}.section{font-weight:850;font-size:17px;margin:17px 2px 8px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:750;margin:11px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #4a4028;border-radius:10px;background:#101010;color:var(--text);min-width:0;color-scheme:dark}textarea{min-height:70px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary,.secondary,.danger{border:0;border-radius:11px;padding:11px 14px;font-weight:750}.primary{background:linear-gradient(135deg,#f0d778,#b58b20);color:#111}.secondary{background:#211c10;color:#e6c85d;border:1px solid #66521c}.danger{background:#2a1515;color:#ffaaaa;border:1px solid #633333;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions>*{flex:1}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#292313;color:#e3c65b;font-size:11px;font-weight:750}.pill.green{background:#14251b;color:var(--green)}.pill.amber{background:#302713;color:var(--amber)}
+.record{padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}.recordtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.recordtop b{font-size:14px}.empty{text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}.notice{padding:11px 12px;background:#241e10;border:1px solid #66521c;border-radius:11px;color:#e6cf83;font-size:12px;margin:10px 0}.hidden{display:none!important}.balance-good{color:var(--green)}.balance-bad{color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding-left:20px;padding-right:20px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand-row">
+<svg class="brand-mark" viewBox="0 0 72 72" role="img" aria-label="Medical cross and stethoscope">
+  <circle cx="36" cy="36" r="33" fill="#17130a" stroke="#d4af37" stroke-width="2"/>
+  <path d="M29 13h14v13h13v14H43v13H29V40H16V26h13z" fill="#d4af37"/>
+  <path d="M20 44v5c0 8 6 14 14 14h4c8 0 14-6 14-14v-4" fill="none" stroke="#f7e7a5" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M20 44v-5m32 6v-6" fill="none" stroke="#f7e7a5" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="20" cy="36" r="3.2" fill="#d4af37"/><circle cx="52" cy="36" r="3.2" fill="#d4af37"/>
+  <path d="M36 63v3m-5 0h10" stroke="#f7e7a5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+<div><div class="eyebrow">PERSONAL PROFESSIONAL RECORD</div><h1>Affan Duty Manager</h1><p>Your shifts. Your hours. Your compensatory balance.</p></div>
+</div></div></header>
+<main class="wrap">
+<nav><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="add">＋ Add Duty</button><button data-tab="history">Duty History</button><button data-tab="leave">Comp Leave</button><button data-tab="settings">Backup & Settings</button></nav>
+<section id="dashboard" class="page active">
+<div class="grid">
+<div class="card metric"><small>Available comp balance</small><strong id="mBalance">0h</strong></div>
+<div class="card metric"><small>Hours this month</small><strong id="mMonth">0h</strong></div>
+<div class="card metric"><small>Additional hours this month</small><strong id="mExtra">0h</strong></div>
+<div class="card metric"><small>Comp earned all-time</small><strong id="mEarned">0h</strong></div>
+</div>
+<div class="card"><div class="section" style="margin-top:0">This month's breakdown</div><div id="monthBreakdown" class="muted">No duties recorded for this month.</div></div>
+<div class="card"><div class="section" style="margin-top:0">Quick entry</div><p class="muted">Finished a shift? Add it now. All hours and eligible compensation are calculated from the times you enter.</p><button class="primary" style="width:100%" onclick="showTab('add')">＋ Record completed duty</button></div>
+<div class="section">Recent duties</div><div class="card" id="recent"></div>
+</section>
+<section id="add" class="page">
+<div class="card">
+<div class="section" style="margin-top:0" id="formHeading">Record a completed duty</div>
+<form id="dutyForm">
+<input type="hidden" id="editId">
+<div class="row"><div><label for="dDate">Duty date *</label><input type="date" id="dDate" required></div><div><label for="dCentre">Centre *</label><select id="dCentre" required><option>Tenet Jayanagar</option><option>Other Centre</option></select></div></div>
+<label for="dCategory">Duty category *</label><select id="dCategory" required><option>Regular</option><option>Murali Cover</option><option>Other Centre Cover</option><option>Extra Tenet Duty</option></select>
+<div class="row"><div><label for="dDoctor">Doctor covered</label><input id="dDoctor" placeholder="e.g. Dr. Murali"></div><div><label for="dPayment">Payment / compensation *</label><select id="dPayment"><option>Not applicable</option><option>Compensatory</option><option>Paid</option><option>Unpaid/Pending</option></select></div></div>
+<div class="row"><div><label for="dStart">Start time *</label><input type="time" id="dStart" required></div><div><label for="dEnd">End time *</label><input type="time" id="dEnd" required></div></div>
+<label for="dBreak">Unpaid break (minutes)</label><input type="number" id="dBreak" min="0" step="1" value="0">
+<label for="dNotes">Notes / duty details</label><textarea id="dNotes" placeholder="e.g. CT angiogram cover, emergency duty, doctor on leave"></textarea>
+<div class="card" style="background:#211c10;margin:13px 0 0;border-color:#66521c"><small class="muted">Calculated net duty hours</small><div style="font-size:26px;font-weight:850" id="previewHours">—</div><small class="muted" id="previewComp">Enter start and end time to calculate.</small></div>
+<div class="actions"><button class="primary" type="submit" id="saveDuty">Save duty record</button><button class="secondary hidden" type="button" id="cancelEdit">Cancel edit</button></div>
+</form></div>
+</section>
+<section id="history" class="page"><div class="section">All duty records</div><div class="card"><div class="row"><div><label>Month</label><input type="month" id="fMonth"></div><div><label>Centre</label><select id="fCentre"><option value="">All centres</option><option>Tenet Jayanagar</option><option>Other Centre</option></select></div></div><div class="row"><div><label>Duty category</label><select id="fCategory"><option value="">All categories</option><option>Regular</option><option>Murali Cover</option><option>Other Centre Cover</option><option>Extra Tenet Duty</option></select></div><div><label>Search notes / doctor</label><input id="fSearch" placeholder="Search"></div></div><div id="dutyList"></div></div></section>
+<section id="leave" class="page">
+<div class="grid"><div class="card metric"><small>Available balance</small><strong id="lBalance">0h</strong></div><div class="card metric"><small>Leave hours used</small><strong id="lUsed">0h</strong></div></div>
+<div class="card"><div class="section" style="margin-top:0">Record compensatory leave</div><form id="leaveForm"><label>Date leave taken *</label><input type="date" id="lDate" required><div class="row"><div><label>Hours used *</label><input type="number" id="lHours" min=".01" step=".25" placeholder="e.g. 4" required></div><div><label>Reason / note</label><input id="lNote" placeholder="e.g. Comp off"></div></div><button class="primary" style="width:100%;margin-top:13px">Save leave</button></form></div>
+<div class="section">Leave history</div><div class="card" id="leaveList"></div>
+</section>
+<section id="settings" class="page">
+<div class="card"><div class="section" style="margin-top:0">Compensation rules</div><ul style="padding-left:19px;margin:8px 0"><li>Regular Tenet shifts are recorded as regular hours and do not earn comp automatically.</li><li>Murali Cover and Extra Tenet Duty earn net hours hour-for-hour unless marked Paid.</li><li>Other Centre Cover earns comp only when marked Compensatory.</li><li>Paid and Unpaid/Pending other-centre duties do not create comp credit by default.</li></ul><div class="notice">These are tracking assumptions based on your instructions. Confirm the actual approved comp-off policy with each centre.</div></div>
+<div class="card"><div class="section" style="margin-top:0">Install & device data</div><p class="muted" id="installHint">If this app is hosted securely, use your browser menu and choose Install app or Add to Home screen.</p><button class="primary hidden" id="installBtn">Install app</button><div class="notice">Records stay in this browser on this device. They are not uploaded to a server. Export backups regularly, especially before changing phones or clearing browser data.</div><div class="actions"><button class="primary" id="backup">Export full backup</button><button class="secondary" id="restoreBtn">Restore backup</button><input type="file" id="restoreFile" accept="application/json" class="hidden"></div><div class="actions"><button class="secondary" id="csv">Export duty CSV</button><button class="danger" id="wipe">Delete all records</button></div></div>
+<div class="card"><b>Privacy</b><p class="muted">No login, analytics, cloud sync or external database. Your duty and leave records are stored in local browser storage on this device.</p></div>
+</section>
+<footer>Affan Duty Manager · Offline-first · Local device storage</footer></main>
+<script>
+const KEY='affan-duty-manager-v2';let db={duties:[],leaves:[]};let deferredInstall=null;
+const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('en-CA');
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.duties)&&Array.isArray(x.leaves))db=x}catch(e){}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function hours(start,end,br=0){let [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);let mins=eh*60+em-(sh*60+sm);if(mins<0)mins+=1440;return Math.max(0,(mins-(+br||0))/60)}
+function fmt(n){return (Math.round((n+Number.EPSILON)*100)/100).toFixed(2).replace(/\.?0+$/,'')+' h'}
+function comp(d){if(d.category==='Regular')return 0;if(d.category==='Other Centre Cover')return d.payment==='Compensatory'?d.hours:0;return d.payment==='Paid'?0:d.hours}
+function sum(){let month=new Date().toLocaleDateString('en-CA').slice(0,7),ds=db.duties.filter(d=>d.date.startsWith(month)),earned=db.duties.reduce((s,d)=>s+comp(d),0),used=db.leaves.reduce((s,l)=>s+l.hours,0);return {monthHours:ds.reduce((s,d)=>s+d.hours,0),extra:ds.filter(d=>d.category!=='Regular').reduce((s,d)=>s+d.hours,0),regular:ds.filter(d=>d.category==='Regular').reduce((s,d)=>s+d.hours,0),earned,used,balance:earned-used,ds}}
+function showTab(tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===tab));if(tab==='add'&&!$('editId').value)resetDutyForm()}
+window.showTab=showTab;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function recordHTML(d){let cr=comp(d);return `<div class="record"><div class="recordtop"><b>${esc(d.date)} · ${esc(d.start)}–${esc(d.end)}</b><b>${fmt(d.hours)}</b></div><div style="margin:5px 0"><span class="pill">${esc(d.centre)}</span> <span class="pill">${esc(d.category)}</span> ${cr?`<span class="pill green">+${fmt(cr)} comp</span>`:''}</div><div class="muted">${esc(d.doctor||'')} ${d.payment!=='Not applicable'?'· '+esc(d.payment):''} ${d.notes?'· '+esc(d.notes):''}</div><div class="actions"><button class="secondary" onclick="editDuty('${d.id}')">Edit</button><button class="danger" onclick="removeDuty('${d.id}')">Delete</button></div></div>`}
+function render(){let s=sum();$('mBalance').textContent=fmt(s.balance);$('mBalance').className=s.balance<0?'balance-bad':'';$('mMonth').textContent=fmt(s.monthHours);$('mExtra').textContent=fmt(s.extra);$('mEarned').textContent=fmt(s.earned);$('lBalance').textContent=fmt(s.balance);$('lUsed').textContent=fmt(s.used);
+$('monthBreakdown').innerHTML=s.ds.length?`Regular: <b>${fmt(s.regular)}</b> · Additional: <b>${fmt(s.extra)}</b> · Comp earned this month: <b>${fmt(s.ds.reduce((a,d)=>a+comp(d),0))}</b>`:'No duties recorded for this month.';
+let recent=[...db.duties].sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start)).slice(0,5);$('recent').innerHTML=recent.length?recent.map(recordHTML).join(''):'<div class="empty">No shifts recorded yet. Tap Add Duty to begin.</div>';
+let fm=$('fMonth').value,fc=$('fCentre').value,cat=$('fCategory').value,q=$('fSearch').value.toLowerCase();let list=[...db.duties].filter(d=>(!fm||d.date.startsWith(fm))&&(!fc||d.centre===fc)&&(!cat||d.category===cat)&&(!q||(d.notes+' '+d.doctor+' '+d.centre).toLowerCase().includes(q))).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));$('dutyList').innerHTML=list.length?list.map(recordHTML).join(''):'<div class="empty">No matching duty records.</div>';
+$('leaveList').innerHTML=db.leaves.length?[...db.leaves].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="record"><div class="recordtop"><b>${esc(l.date)}</b><b>${fmt(l.hours)}</b></div><div class="muted">${esc(l.note||'Compensatory leave')}</div><div class="actions"><button class="danger" onclick="removeLeave('${l.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No leave entries recorded.</div>';preview()}
+function preview(){let a=$('dStart').value,b=$('dEnd').value;if(!a||!b){$('previewHours').textContent='—';$('previewComp').textContent='Enter start and end time to calculate.';return}let h=hours(a,b,$('dBreak').value),d={category:$('dCategory').value,payment:$('dPayment').value,hours:h};$('previewHours').textContent=fmt(h);$('previewComp').textContent='Estimated compensatory credit: '+fmt(comp(d))}
+['dStart','dEnd','dBreak','dCategory','dPayment'].forEach(x=>$(x).addEventListener('input',preview));
+$('dCategory').onchange=()=>{if($('dCategory').value==='Murali Cover'&&!$('dDoctor').value)$('dDoctor').value='Dr. Murali';if($('dCategory').value==='Regular')$('dPayment').value='Not applicable';else if($('dPayment').value==='Not applicable')$('dPayment').value='Compensatory';preview()};
+function resetDutyForm(){ $('dutyForm').reset();$('editId').value='';$('dDate').value=today();$('dCentre').value='Tenet Jayanagar';$('dPayment').value='Not applicable';$('dBreak').value='0';$('formHeading').textContent='Record a completed duty';$('saveDuty').textContent='Save duty record';$('cancelEdit').classList.add('hidden');preview()}
+function saveDuty(e){e.preventDefault();let d={id:$('editId').value||id(),date:$('dDate').value,centre:$('dCentre').value,category:$('dCategory').value,doctor:$('dDoctor').value.trim(),payment:$('dPayment').value,start:$('dStart').value,end:$('dEnd').value,break:+$('dBreak').value||0,notes:$('dNotes').value.trim()};d.hours=hours(d.start,d.end,d.break);if(d.hours<=0){alert('Please check the start and end times.');return}if(d.category==='Regular')d.payment='Not applicable';let idx=db.duties.findIndex(x=>x.id===d.id);if(idx>=0)db.duties[idx]=d;else db.duties.push(d);persist();resetDutyForm();showTab('history');alert(idx>=0?'Duty updated.':'Duty saved.')}
+$('dutyForm').onsubmit=saveDuty;$('cancelEdit').onclick=()=>{resetDutyForm();showTab('history')};
+window.editDuty=function(id){let d=db.duties.find(x=>x.id===id);if(!d)return;showTab('add');$('editId').value=d.id;$('dDate').value=d.date;$('dCentre').value=d.centre;$('dCategory').value=d.category;$('dDoctor').value=d.doctor;$('dPayment').value=d.payment;$('dStart').value=d.start;$('dEnd').value=d.end;$('dBreak').value=d.break;$('dNotes').value=d.notes;$('formHeading').textContent='Edit duty record';$('saveDuty').textContent='Update duty record';$('cancelEdit').classList.remove('hidden');preview()};
+window.removeDuty=function(id){if(confirm('Delete this duty record? Your comp balance will be recalculated.')){db.duties=db.duties.filter(d=>d.id!==id);persist()}};
+window.removeLeave=function(id){if(confirm('Delete this leave entry? Your comp balance will be recalculated.')){db.leaves=db.leaves.filter(l=>l.id!==id);persist()}};
+$('lDate').value=today();$('leaveForm').onsubmit=e=>{e.preventDefault();let h=+$('lHours').value;if(!h||h<=0)return;if(h>sum().balance&&!confirm('This leave exceeds your current available comp balance. Record it anyway?'))return;db.leaves.push({id:id(),date:$('lDate').value,hours:h,note:$('lNote').value.trim()});$('leaveForm').reset();$('lDate').value=today();persist();alert('Compensatory leave recorded.')};
+['fMonth','fCentre','fCategory','fSearch'].forEach(x=>$(x).addEventListener('input',render));$('fMonth').value=new Date().toLocaleDateString('en-CA').slice(0,7);
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+$('backup').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'affan-duty-backup.json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.duties)||!Array.isArray(x.leaves))throw 0;if(confirm('Replace all current records with this backup?')){db=x;persist();alert('Backup restored.')}}catch(err){alert('Invalid backup file.')}e.target.value=''};r.readAsText(f)};
+$('csv').onclick=()=>{let rows=[['Date','Centre','Category','Doctor covered','Start','End','Break minutes','Net hours','Payment','Comp earned','Notes'],...db.duties.map(d=>[d.date,d.centre,d.category,d.doctor,d.start,d.end,d.break,d.hours,d.payment,comp(d),d.notes])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv'}),'affan-duty-records.csv')};
+$('wipe').onclick=()=>{if(confirm('Delete all duty and leave records from this device?')){if(confirm('This cannot be undone. Export a backup first. Continue?')){db={duties:[],leaves:[]};persist()}}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden')});$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.add('hidden')};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+load();resetDutyForm();render();
+</script></body></html>
